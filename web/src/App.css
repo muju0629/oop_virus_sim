@@ -1,0 +1,484 @@
+:root {
+  color: #e6edf3;
+  background: #111418;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(36, 43, 49, 0.95), rgba(13, 15, 17, 0.98)),
+    #111418;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1480px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 22px 0 28px;
+}
+
+.topbar,
+.panel-heading,
+.result-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar {
+  padding: 8px 0 18px;
+}
+
+.topbar h1,
+.panel-heading h2,
+.result-banner h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.topbar h1 {
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.02;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #8ba3af;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.turn-block,
+.budget,
+.risk-pill {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 112px;
+  text-align: right;
+}
+
+.turn-block span,
+.turn-block strong {
+  display: block;
+}
+
+.turn-block span {
+  color: #9aa7b2;
+  font-size: 13px;
+}
+
+.turn-block strong {
+  font-size: 18px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric,
+.map-panel,
+.region-panel,
+.virus-panel,
+.action-panel,
+.event-log,
+.result-banner {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 25, 29, 0.86);
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.metric {
+  min-height: 96px;
+  padding: 15px;
+}
+
+.metric span {
+  display: block;
+  color: #94a3ad;
+  font-size: 13px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.metric.good strong {
+  color: #7dd38b;
+}
+
+.metric.warn strong {
+  color: #f3c969;
+}
+
+.metric.bad strong {
+  color: #ff776d;
+}
+
+.meter {
+  height: 6px;
+  margin-top: 13px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #64c4ff, #8cf0b1);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(520px, 1.45fr) minmax(320px, 0.75fr);
+  grid-template-areas:
+    "map side"
+    "actions log";
+  gap: 14px;
+}
+
+.map-panel {
+  grid-area: map;
+  min-height: 640px;
+  padding: 18px;
+}
+
+.side-column {
+  grid-area: side;
+  display: grid;
+  gap: 14px;
+}
+
+.action-panel {
+  grid-area: actions;
+  padding: 18px;
+}
+
+.event-log {
+  grid-area: log;
+  padding: 18px;
+}
+
+.panel-heading {
+  margin-bottom: 15px;
+}
+
+.panel-heading h2 {
+  font-size: 20px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9aa7b2;
+  font-size: 12px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot.calm {
+  background: #5bc47a;
+}
+
+.dot.danger {
+  background: #f1b84d;
+}
+
+.dot.critical {
+  background: #fa5f59;
+}
+
+.korea-map {
+  width: 100%;
+  height: 560px;
+  display: block;
+}
+
+.map-shape {
+  fill: rgba(255, 255, 255, 0.035);
+  stroke: rgba(255, 255, 255, 0.11);
+  stroke-width: 1;
+}
+
+.route-line {
+  stroke: rgba(135, 166, 183, 0.15);
+  stroke-width: 0.5;
+}
+
+.region {
+  cursor: pointer;
+  stroke: rgba(255, 255, 255, 0.68);
+  stroke-width: 0.7;
+  transition: transform 120ms ease, stroke-width 120ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.region:hover {
+  transform: scale(1.08);
+  stroke-width: 1.2;
+}
+
+.selected-node .region {
+  stroke: #ffffff;
+  stroke-width: 1.8;
+}
+
+.region.calm {
+  fill: #4bb873;
+}
+
+.region.watch {
+  fill: #d9c75c;
+}
+
+.region.danger {
+  fill: #e7973e;
+}
+
+.region.severe {
+  fill: #e56155;
+}
+
+.region.critical {
+  fill: #aa2e3b;
+}
+
+.korea-map text {
+  pointer-events: none;
+  fill: #101417;
+  font-size: 3.3px;
+  font-weight: 800;
+}
+
+.region-panel,
+.virus-panel {
+  padding: 18px;
+}
+
+.region-stats,
+.virus-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.region-stats p,
+.virus-grid p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.region-stats span,
+.virus-grid span {
+  color: #9aa7b2;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.action-card {
+  min-height: 138px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+  color: #e6edf3;
+  border-radius: 8px;
+  padding: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.action-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(102, 200, 255, 0.55);
+  background: rgba(102, 200, 255, 0.12);
+}
+
+.action-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.action-title,
+.action-cost,
+.action-intent,
+.action-downside {
+  display: block;
+}
+
+.action-title {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.action-cost {
+  margin-top: 4px;
+  color: #f3c969;
+  font-size: 13px;
+}
+
+.action-intent {
+  margin-top: 11px;
+  color: #c5d1da;
+  font-size: 13px;
+  line-height: 1.42;
+}
+
+.action-downside {
+  margin-top: 8px;
+  color: #8d9aa4;
+  font-size: 12px;
+  line-height: 1.38;
+}
+
+.log-list {
+  display: grid;
+  gap: 10px;
+  max-height: 500px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.log-item {
+  border-left: 3px solid #6aa5ff;
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.log-item.위험 {
+  border-left-color: #f1b84d;
+}
+
+.log-item.비상 {
+  border-left-color: #fa5f59;
+}
+
+.log-item span {
+  color: #91a2ad;
+  font-size: 12px;
+}
+
+.log-item strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.log-item p {
+  margin: 7px 0 0;
+  color: #b9c5cd;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.result-banner {
+  margin-bottom: 14px;
+  padding: 18px;
+}
+
+.result-banner.won {
+  border-color: rgba(125, 211, 139, 0.45);
+}
+
+.result-banner.lost {
+  border-color: rgba(255, 119, 109, 0.45);
+}
+
+.result-banner p {
+  margin: 7px 0 0;
+  color: #bdc8d0;
+}
+
+.result-banner button {
+  border: 0;
+  background: #e6edf3;
+  color: #111418;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+@media (max-width: 1080px) {
+  .dashboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "map"
+      "side"
+      "actions"
+      "log";
+  }
+
+  .side-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100vw - 20px, 680px);
+  }
+
+  .topbar,
+  .result-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard,
+  .side-column,
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    min-height: auto;
+  }
+
+  .korea-map {
+    height: 440px;
+  }
+}
