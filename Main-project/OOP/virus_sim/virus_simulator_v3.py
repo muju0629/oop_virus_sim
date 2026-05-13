@@ -668,73 +668,109 @@ GENERIC_EVENT_RESPONSES = [
 
 EVENT_RESPONSES = {
     "daegu_cluster": [
-        ("A", "대구·경북 코호트 격리", 34, "🚧", "cluster_lockdown"),
-        ("B", "권역 병상 총동원",       42, "🏥", "cluster_medical"),
+        ("A", "대구·경북 이동 차단",    34, "🚧", "cluster_lockdown"),
+        ("B", "중환자 이송권역 재편",    42, "🏥", "cluster_medical"),
     ],
     "itaewon_cluster": [
-        ("A", "익명 검사소 즉시 운영",  24, "🧪", "anonymous_testing"),
-        ("B", "수도권 접촉추적 총력전", 32, "📍", "seoul_trace"),
+        ("A", "익명 검사 면책 선언",    24, "🧪", "anonymous_testing"),
+        ("B", "통신기록 강제 동선조회",  32, "📍", "seoul_trace"),
     ],
     "logistics_cluster": [
-        ("A", "대체 물류망 가동",       36, "🚚", "logistics_alt"),
-        ("B", "물류센터 선제검사",      26, "🧪", "logistics_quarantine"),
+        ("A", "택배 우회망 강제 편성",   36, "🚚", "logistics_alt"),
+        ("B", "물류센터 48시간 셧다운", 26, "🧪", "logistics_quarantine"),
     ],
     "border_breach": [
-        ("A", "입국검역 전면 강화",     36, "🛂", "border_shutdown"),
-        ("B", "공항 임시검사소 증설",   28, "🧪", "entry_testing"),
+        ("A", "입국편 임시 중단",       36, "🛂", "border_shutdown"),
+        ("B", "공항 격리검사 통로 설치", 28, "🧪", "entry_testing"),
     ],
     "mask_shortage": [
-        ("A", "공적 마스크 배급제",     32, "😷", "mask_ration"),
-        ("B", "사재기 단속·가격 안정",  22, "⚖", "hoarding_crackdown"),
+        ("A", "마스크 배급권 발행",      32, "😷", "mask_ration"),
+        ("B", "창고 압수·가격상한",      22, "⚖", "hoarding_crackdown"),
     ],
     "nursing_home": [
-        ("A", "요양시설 보호명령",      30, "🛡", "nursing_shield"),
-        ("B", "고위험 환자 전원작전",   38, "🚑", "nursing_transfer"),
+        ("A", "요양시설 외부 차단",      30, "🛡", "nursing_shield"),
+        ("B", "고위험 환자 야간 이송",   38, "🚑", "nursing_transfer"),
     ],
     "school_debate": [
-        ("A", "전면 원격수업 전환",     28, "💻", "school_remote"),
-        ("B", "지역별 탄력 등교",       18, "🏫", "school_hybrid"),
+        ("A", "전국 학교 즉시 폐쇄",     28, "💻", "school_remote"),
+        ("B", "등교 책임 지자체 이관",   18, "🏫", "school_hybrid"),
     ],
     "medical_burnout": [
-        ("A", "교대 인력 긴급 투입",    34, "🧑‍⚕", "burnout_shift"),
-        ("B", "위험수당·숙소 지원",     26, "💵", "burnout_pay"),
+        ("A", "군의관·공보의 강제배치",  34, "🧑‍⚕", "burnout_shift"),
+        ("B", "위험수당·숙소 즉시 지급", 26, "💵", "burnout_pay"),
     ],
     "omicron_ba2": [
-        ("A", "변이 감시망 확대",       34, "🧬", "variant_testing"),
-        ("B", "실내 마스크 재강화",     24, "😷", "variant_mask"),
+        ("A", "변이 표본 전수분석",      34, "🧬", "variant_testing"),
+        ("B", "실내 마스크 벌칙 부활",   24, "😷", "variant_mask"),
     ],
     "misinformation": [
-        ("A", "전문가 공개 브리핑",     18, "📢", "misinfo_experts"),
-        ("B", "플랫폼 허위정보 차단",   24, "📱", "misinfo_platform"),
+        ("A", "전문가 생방송 청문회",    18, "📢", "misinfo_experts"),
+        ("B", "플랫폼 게시글 긴급차단",  24, "📱", "misinfo_platform"),
     ],
     "mass_gathering": [
-        ("A", "대규모 집회 방역명령",   30, "🚫", "gathering_ban"),
+        ("A", "집회 금지명령 발동",      30, "🚫", "gathering_ban"),
         ("B", "동선분리·현장검사",      24, "🧭", "gathering_route"),
     ],
     "pcr_overload": [
-        ("A", "PCR 우선순위 체계",      24, "🧾", "pcr_triage"),
-        ("B", "신속항원 검사 전환",     30, "🧪", "rapid_tests"),
+        ("A", "고위험군 PCR 우선권",     24, "🧾", "pcr_triage"),
+        ("B", "신속항원 전면 전환",      30, "🧪", "rapid_tests"),
     ],
     "china_tourists": [
         ("A", "입국 전후 검사 의무화",  28, "🛂", "entry_testing"),
-        ("B", "인천공항 방역구역 확대", 34, "✈", "border_shutdown"),
+        ("B", "인천공항 격리동선 분리",  34, "✈", "border_shutdown"),
     ],
     "small_biz_protest": [
-        ("A", "손실보상 패키지",        48, "💰", "smallbiz_comp"),
-        ("B", "업종별 시차영업",        24, "🕘", "smallbiz_stagger"),
+        ("A", "현금 손실보상 선지급",    48, "💰", "smallbiz_comp"),
+        ("B", "업종별 야간 시차영업",    24, "🕘", "smallbiz_stagger"),
     ],
     "new_pathogen": [
-        ("A", "합동상황실 즉시 설치",   30, "🏢", "new_pathogen_cell"),
-        ("B", "검체 분석 예산 투입",    26, "🔬", "variant_testing"),
+        ("A", "제2감염 합동상황실",      30, "🏢", "new_pathogen_cell"),
+        ("B", "검체 분석 공개 의뢰",     26, "🔬", "variant_testing"),
     ],
     "twin_epidemic": [
-        ("A", "호흡기 클리닉 분리",     34, "🏥", "twin_clinic"),
-        ("B", "독감 접종·분산진료",     28, "💉", "twin_vaccine"),
+        ("A", "코로나·독감 진료분리",    34, "🏥", "twin_clinic"),
+        ("B", "독감 접종센터 분산",      28, "💉", "twin_vaccine"),
     ],
     "us_trial_delay": [
-        ("A", "임상 데이터 공동 제공",  24, "📊", "trial_data_share"),
+        ("A", "한국 임상자료 즉시 공유", 24, "📊", "trial_data_share"),
         ("B", "국제 임상협력단 파견",   34, "🌐", "trial_bridge"),
     ],
+}
+
+EVENT_RESPONSE_PREVIEWS = {
+    "cluster_lockdown": "확산 급감 / 신뢰·물류 손상",
+    "cluster_medical": "사망 억제 / 확산 차단은 약함",
+    "anonymous_testing": "숨은 감염자 유도 / 추적 속도 느림",
+    "seoul_trace": "추적망 복구 / 사생활 반발",
+    "logistics_alt": "생필품 안정 / 방역 차단 약함",
+    "logistics_quarantine": "감염 차단 / 배송 지연",
+    "border_shutdown": "유입 차단 / 신뢰·공급 손상",
+    "entry_testing": "검역 보강 / 유입 차단 약함",
+    "mask_ration": "병원·시민 공급 안정 / 배급 불만",
+    "hoarding_crackdown": "공포 진정 / 의료 보호장비 해결 약함",
+    "nursing_shield": "시설 내 사망 억제 / 의료진 부담",
+    "nursing_transfer": "중환자 보호 / 병상 압박",
+    "school_remote": "학교 확산 차단 / 학부모 반발",
+    "school_hybrid": "민심 안정 / 확산 차단 약함",
+    "burnout_shift": "의료 붕괴 지연 / 현장 피로 누적",
+    "burnout_pay": "이탈 억제 / 즉시 병상 효과 약함",
+    "variant_testing": "변이 추적 / 현장 인력 소모",
+    "variant_mask": "실내전파 억제 / 피로도 상승",
+    "misinfo_experts": "신뢰 회복 / 확산 즉효 약함",
+    "misinfo_platform": "괴담 차단 / 검열 반발",
+    "gathering_ban": "군중 접촉 차단 / 민심 손상",
+    "gathering_route": "갈등 완화 / 확산 차단 약함",
+    "pcr_triage": "검사망 회복 / 경증 환자 반발",
+    "rapid_tests": "대기열 해소 / 정확도 논란",
+    "smallbiz_comp": "불복 진정 / 큰 예산 소모",
+    "smallbiz_stagger": "경제 충격 완화 / 방역 효과 제한",
+    "new_pathogen_cell": "자원 분산 통제 / 즉시 확산 차단 약함",
+    "twin_clinic": "응급실 분리 / 인력 소모",
+    "twin_vaccine": "공포 진정 / 병상 효과 약함",
+    "trial_data_share": "백신 지연 완화 / 국내 통제 효과 약함",
+    "trial_bridge": "백신·검역 동시 보강 / 비용 큼",
+    "field_command": "최악 지역 안정 / 전국 효과 제한",
+    "emergency_reserve": "즉시 보강 / 장기 해결 약함",
 }
 
 EMERGENCY_POLICIES = [
@@ -841,6 +877,25 @@ def get_event_responses(event_key):
 
 def event_response_cost(cost):
     return max(12, int(cost * 0.78))
+
+CRISIS_IMPACT_TEXT = {
+    "supply": "물류·생필품 공급이 무너집니다.",
+    "ppe": "보호장비 부족으로 의료진 이탈과 치명률 상승이 옵니다.",
+    "medical": "병상 압박과 의료진 이탈이 사망률을 밀어 올립니다.",
+    "elderly": "고위험 시설 사망자가 빠르게 늘어납니다.",
+    "tracing": "숨은 감염이 통계 밖에서 전국으로 번집니다.",
+    "border": "항만·공항 유입 감염이 계속 지역사회에 섞입니다.",
+    "variant": "검사 회피와 전파력이 동시에 올라갑니다.",
+    "mobility": "이동량과 방역 피로가 다시 폭발합니다.",
+    "compliance": "정부 신뢰와 정책 순응이 무너집니다.",
+    "vaccine": "해외 백신 일정이 뒤로 밀립니다.",
+}
+
+def crisis_impact_text(crisis):
+    return CRISIS_IMPACT_TEXT.get(crisis["type"], "다음 턴 피해가 누적됩니다.")
+
+def event_response_preview(response_id):
+    return EVENT_RESPONSE_PREVIEWS.get(response_id, "즉시 대응 / 다른 부담 발생")
 
 def _named_regions(regions, *names):
     return [r for r in regions if r.name in names]
@@ -1228,10 +1283,13 @@ class UI:
         if not active_crises:
             return
         print(clr("\n── 진행 중인 후폭풍 ──────────────────────────────", C.BOLD, C.RED))
-        for crisis in active_crises[:3]:
+        for crisis in sorted(active_crises, key=lambda c: c["severity"], reverse=True)[:2]:
+            tag = "폭발 임박" if crisis["turns"] <= 1 else "진행 중"
+            tag_col = C.RED if crisis["turns"] <= 1 else C.YELLOW
             print(f"  {clr(crisis['name'], C.YELLOW, C.BOLD)} "
-                  f"| 강도 {clr(crisis['severity'], C.RED)} "
-                  f"| 남은 턴 {clr(crisis['turns'], C.WHITE)}")
+                  f"| {clr(tag, tag_col, C.BOLD)} "
+                  f"| {crisis['turns']}턴")
+            print(clr(f"     방치 시: {crisis_impact_text(crisis)}", C.GRAY))
 
     @staticmethod
     def map_panel(regions):
@@ -1291,7 +1349,7 @@ class UI:
         dead_ratio = total_dead / total_pop
         inf_col  = C.LRED if inf_ratio > 0.80 else (C.RED if inf_ratio > 0.45 else (C.YELLOW if inf_ratio > 0.10 else C.GREEN))
         dead_col = C.LRED if dead_ratio > 0.25 else (C.RED if dead_ratio > 0.08 else (C.YELLOW if dead_ratio > 0.02 else C.GRAY))
-        print(clr("\n── 세부 감염 수치 ─────────────────────────────────", C.BOLD, C.DIM))
+        print(clr("\n── 전국 피해 현황 ─────────────────────────────────", C.BOLD))
         print(f"  누적 감염자: {clr(f'{total_cases:>12,}명', inf_col)}  "
               f"({clr(f'{inf_ratio*100:.2f}%', inf_col)} 누적 감염률)")
         print(f"  현재 감염자: {clr(f'{total_inf:>12,}명', C.RED)}")
@@ -1301,7 +1359,7 @@ class UI:
     @staticmethod
     def action_menu(budget, used_actions=None):
         used_actions = used_actions or set()
-        print(clr("\n── 정책 선택 ──────────────────────────────────────", C.BOLD))
+        print(clr(f"\n── 정책 선택 | 가용 예산 {budget}억 ───────────────────────", C.BOLD))
         actions = [
             ("1", "medical", "의료진 파견·군의관 투입", 20, "💉"),
             ("2", "distance", "고강도 사회적 거리두기", 35, "🔒"),
@@ -1346,8 +1404,6 @@ class UI:
 
     @staticmethod
     def event_action_menu(budget, event_name, options):
-        if not options:
-            return
         print(clr("\n── 긴급 사건 대응 ─────────────────────────────────", C.BOLD, C.YELLOW))
         print(f"  발생 사건: {clr(event_name, C.YELLOW, C.BOLD)}")
         for key, name, cost, ico, _ in options:
@@ -1355,6 +1411,10 @@ class UI:
             cost_col = C.RED if cost > budget else C.GREEN
             print(f"  {clr(key, C.BOLD, C.WHITE)}. {ico} {name:<22} "
                   f"[{clr(f'{cost:>3}억', cost_col)}]")
+            print(clr(f"     {event_response_preview(_)}", C.GRAY))
+        print(f"  {clr('9', C.BOLD, C.WHITE)}. 💤 사건 대응 보류           "
+              f"[{clr('  0억', C.GREEN)}]")
+        print(clr("     이번 사건은 후폭풍으로 남습니다.", C.GRAY))
         print()
 
     @staticmethod
@@ -1412,7 +1472,7 @@ class UI:
         if not lines:
             lines.append("아직 현장은 통제 가능하다는 평가가 나오지만, 다음 변이와 이벤트가 변수로 남아 있습니다.")
 
-        return lines[:3]
+        return lines[:2]
 
     @staticmethod
     def news_flash(game, mutation=None, event_name=None, event_desc=None,
@@ -1438,7 +1498,7 @@ class UI:
             print(clr(f"     {event_desc}", C.BOLD, C.RED))
             if event_quote:
                 print(clr(f"     현장 인터뷰: \"{event_quote}\"", C.WHITE))
-            print(clr("     현장 지휘부는 즉시 대응 선택을 요구하고 있습니다.", C.YELLOW, C.BOLD))
+            print(clr("     선택한 대응의 여파가 현장에 반영되고 있습니다.", C.YELLOW, C.BOLD))
 
         print(f"  누적 감염 {clr(f'{total_cases:,}', C.LRED)}명 / "
               f"현재 감염 {clr(f'{total_inf:,}', C.RED)}명 / "
@@ -1477,18 +1537,14 @@ class UI:
         for line in field_lines:
             print(clr(f"  • {line}", C.WHITE))
 
-        if game.active_crises:
-            print(clr("\n  ── 진행 중인 후폭풍 ─────────────────────────", C.BOLD, C.YELLOW))
-            for crisis in game.active_crises[:2]:
-                print(clr(f"  • {crisis['name']} | 강도 {crisis['severity']} | {crisis['turns']}턴 남음", C.YELLOW))
-            if len(game.active_crises) > 2:
-                print(clr(f"  • 외 {len(game.active_crises) - 2}건 진행 중", C.GRAY))
         if crisis_messages:
             print(clr("\n  ── 후폭풍 보고 ─────────────────────────────", C.BOLD, C.RED))
-            important = [m for m in crisis_messages if "악화" in m or "발생" in m or "해소" in m]
+            keywords = ("경고", "임박", "폭발", "차단", "제어", "진정")
+            important = [m for m in crisis_messages if any(k in m for k in keywords)]
             report_lines = important[:2] if important else crisis_messages[:2]
             for msg in report_lines:
-                print(clr(f"  • {msg}", C.RED if "악화" in msg else C.GRAY))
+                color = C.RED if "폭발" in msg or "임박" in msg else (C.CYAN if "차단" in msg or "제어" in msg else C.GRAY)
+                print(clr(f"  • {msg}", color))
 
         print(clr("═" * 70, C.BOLD, C.CYAN))
 
@@ -1576,11 +1632,11 @@ class Game:
             gain += 1
         if total_inf < 350000:
             gain += 1
-        if total_inf > 1200000:
-            gain -= 2
-        if total_inf > 3000000:
+        if total_inf > 4000000:
             gain -= 1
-        if total_dead > 120000:
+        if total_inf > 14000000:
+            gain -= 1
+        if total_dead > 700000:
             gain -= 1
         if p.public_trust < 35:
             gain -= 1
@@ -1749,21 +1805,15 @@ class Game:
         UI.priority_panel(self)
         UI.crisis_panel(self.active_crises)
         UI.totals(self.regions)
-        UI.stats_panel(self.player, self.virus)
-        UI.region_panel(self.regions)
         UI.map_panel(self.regions)
 
     def get_action(self, event_key=None, event_name=None):
-        UI.action_menu(self.player.budget, self.used_base_actions)
         base_mapping = {
             "1": "medical", "2": "distance", "3": "mask",
             "4": "hospital", "5": "quarantine", "6": "supply",
             "7": "briefing", "8": "screening", "9": "none",
         }
-        mapping = {
-            key: action_id for key, action_id in base_mapping.items()
-            if action_id == "none" or action_id not in self.used_base_actions
-        }
+        mapping = {}
         extra_hint = ""
 
         if event_key:
@@ -1775,9 +1825,14 @@ class Game:
             for key, _name, _cost, _ico, response_id in event_options:
                 mapping[key] = f"event:{response_id}"
                 mapping[key.lower()] = f"event:{response_id}"
-            if event_options:
-                extra_hint = "/A-B"
+            mapping["9"] = "none"
+            extra_hint = "A-B/9"
         else:
+            UI.action_menu(self.player.budget, self.used_base_actions)
+            mapping = {
+                key: action_id for key, action_id in base_mapping.items()
+                if action_id == "none" or action_id not in self.used_base_actions
+            }
             emergency_options = self.emergency_policies_available()
             if emergency_options:
                 UI.emergency_action_menu(self.player.budget, emergency_options)
@@ -1795,7 +1850,7 @@ class Game:
 
         while True:
             try:
-                prompt = f"  선택 (1-9{extra_hint}) >> "
+                prompt = f"  선택 ({extra_hint if event_key else '1-9' + extra_hint}) >> "
                 choice = input(clr(prompt, C.BOLD, C.WHITE)).strip()
                 if choice in mapping:
                     return mapping[choice]
@@ -1803,6 +1858,20 @@ class Game:
             except (EOFError, KeyboardInterrupt):
                 print()
                 sys.exit(0)
+
+    def apply_player_action(self, action, event_key=None):
+        if action.startswith("event:"):
+            return self.apply_event_response(action, event_key)
+        if action.startswith("emergency:"):
+            return self.apply_emergency_policy(action)
+        if action.startswith("regional:"):
+            return self.apply_regional_response(action)
+
+        before_budget = self.player.budget
+        action_msg = self.player.apply_action(action, self.regions, self.virus)
+        if action != "none" and self.player.budget < before_budget:
+            self.used_base_actions.add(action)
+        return action_msg
 
     def apply_event_response(self, action, event_key):
         response_id = action.split(":", 1)[1]
@@ -1818,6 +1887,7 @@ class Game:
 
         self.player.budget -= cost
         self.player.last_action = response_id
+        self.used_event_responses.add(response_id)
         detail = apply_event_response_effect(response_id, self.player,
                                              self.regions, self.virus)
         self.player.public_trust += 1
@@ -1837,6 +1907,7 @@ class Game:
 
         self.player.budget -= cost
         self.player.last_action = action_id
+        self.used_emergency_actions.add(action_id)
 
         if action_id == "medical_mobilization":
             self.player.medical_capacity += 28
@@ -1893,6 +1964,7 @@ class Game:
 
         self.player.budget -= cost
         self.player.last_action = "regional_response"
+        self.used_regional_regions.add(region.name)
         region.spread_modifier *= 0.55
         region.mobility_modifier *= 0.72
         region.mask_modifier *= 0.78
@@ -1922,7 +1994,7 @@ class Game:
         crisis = dict(data)
         crisis["source"] = event_key
         self.active_crises.append(crisis)
-        return f"후폭풍 발생: {crisis['name']} ({crisis['turns']}턴)"
+        return f"후폭풍 경고: {crisis['name']} - {crisis['turns']}턴 안에 막지 않으면 {crisis_impact_text(crisis)}"
 
     def mitigate_crises(self, action):
         if not self.active_crises:
@@ -1989,10 +2061,11 @@ class Game:
             if crisis["type"] in target_types:
                 crisis["severity"] -= 1
                 crisis["turns"] = max(1, crisis["turns"] - 1)
-                messages.append(f"후폭풍 완화: {crisis['name']} 강도 -1")
                 if crisis["severity"] <= 0:
                     self.active_crises.remove(crisis)
-                    messages.append(f"후폭풍 해소: {crisis['name']}")
+                    messages.append(f"후폭풍 차단: {crisis['name']}")
+                else:
+                    messages.append(f"후폭풍 제어: {crisis['name']} - 폭발까지 {crisis['turns']}턴")
         return messages
 
     def apply_active_crises(self):
@@ -2043,7 +2116,8 @@ class Game:
                 p.public_fear += sev
 
             crisis["turns"] -= 1
-            messages.append(f"{crisis['name']} 지속: {crisis['turns']}턴 남음, 강도 {sev}")
+            if crisis["turns"] == 1:
+                messages.append(f"후폭풍 임박: {crisis['name']} - 다음 턴 폭발")
 
             if crisis["turns"] <= 0:
                 self.escalate_or_end_crisis(crisis, messages)
@@ -2056,7 +2130,7 @@ class Game:
     def escalate_or_end_crisis(self, crisis, messages):
         sev = crisis["severity"]
         if sev < 2:
-            messages.append(f"{crisis['name']} 자연 진정")
+            messages.append(f"후폭풍 자연 진정: {crisis['name']}")
             return
 
         ctype = crisis["type"]
@@ -2064,22 +2138,22 @@ class Game:
             self.player.supply_stability -= 10
             for r in self.regions:
                 r.food_stress = min(1.0, r.food_stress + 0.12)
-            messages.append("악화 체인: 생필품 공황구매가 전국 공급망 붕괴로 번졌습니다.")
+            messages.append("후폭풍 폭발: 생필품 공황구매가 전국 공급망 붕괴로 번졌습니다.")
         elif ctype in ("medical", "ppe", "elderly"):
             self.player.medical_capacity -= 10
             self.virus.lethality = min(0.180, self.virus.lethality + 0.006)
-            messages.append("악화 체인: 의료진 이탈과 장비 부족이 사망률을 끌어올렸습니다.")
+            messages.append("후폭풍 폭발: 의료진 이탈과 장비 부족이 사망률을 끌어올렸습니다.")
         elif ctype in ("tracing", "border", "variant"):
             self.virus.detection_escape = min(0.78, self.virus.detection_escape + 0.04)
             self.virus.infectivity = min(0.82, self.virus.infectivity + 0.012)
-            messages.append("악화 체인: 은닉 감염이 전국 확산으로 이어졌습니다.")
+            messages.append("후폭풍 폭발: 은닉 감염이 전국 확산으로 이어졌습니다.")
         elif ctype in ("compliance", "mobility"):
             self.player.public_trust -= 10
             self.player.policy_fatigue += 14
-            messages.append("악화 체인: 정책 순응도 붕괴로 방역 효과가 급락했습니다.")
+            messages.append("후폭풍 폭발: 정책 순응도 붕괴로 방역 효과가 급락했습니다.")
         elif ctype == "vaccine":
             self.player.vaccine_progress = max(0, self.player.vaccine_progress - 5)
-            messages.append("악화 체인: 해외 백신 일정 지연이 장기화됐습니다.")
+            messages.append("후폭풍 폭발: 해외 백신 일정 지연이 장기화됐습니다.")
 
     def apply_quarantine_effects(self):
         q = self.player.quarantine_capacity
@@ -2116,27 +2190,48 @@ class Game:
     def check_end(self):
         total_dead = sum(r.dead for r in self.regions)
         total_cases = sum(r.cumulative_cases for r in self.regions)
-        total_pop  = sum(r.population for r in self.regions)
-        p = self.player
-        
-    def check_end(self):
-        total_dead = sum(r.dead for r in self.regions)
-        total_cases = sum(r.cumulative_cases for r in self.regions)
         total_pop = sum(r.population for r in self.regions)
         p = self.player
 
-        # 패배 조건들
-        if p.budget <= 0:
-            self.end_game("bankrupt")
-            return True
         if total_dead >= total_pop * 0.50:
             self.end_game("mass_death")
             return True
+        if p.vaccine_progress >= 100:
+            if p.public_trust >= 25:
+                if total_cases >= total_pop * 0.80:
+                    self.end_game("tragic_win")
+                else:
+                    self.end_game("win")
+            else:
+                self.end_game("timeout_fail")
+            return True
+        if p.budget <= 0:
+            self.end_game("bankrupt")
+            return True
+        if total_cases >= total_pop * 0.80 and p.supply_stability <= 35:
+            self.end_game("economic_collapse")
+            return True
+        if (p.public_trust <= 5 and p.public_fear >= 85
+                and total_cases >= total_pop * 0.70):
+            self.end_game("civil_collapse")
+            return True
+        if p.medical_capacity <= 8 and any(r.hospital_stress >= 0.92 for r in self.regions):
+            self.end_game("medical_collapse")
+            return True
         if self.get_collapse_risk() >= 100:
             print(clr("\n  🚨 국가 붕괴도가 100%에 도달했습니다! 방역망과 국가 기능이 완전히 마비되었습니다.", C.BOLD, C.BG_RED, C.WHITE))
-            self.end_game("collapse") 
+            self.end_game("collapse")
             return True
-        
+
+        if self.turn >= self.max_turns:
+            if p.vaccine_progress >= 85 and total_dead < total_pop * 0.18:
+                self.end_game("partial_success")
+            else:
+                self.end_game("timeout_fail")
+            return True
+
+        return False
+
     def get_collapse_risk(self):
         total_cases = sum(r.cumulative_cases for r in self.regions)
         total_dead = sum(r.dead for r in self.regions)
@@ -2153,40 +2248,6 @@ class Game:
         
         collapse_risk = int(max(economic_risk, death_risk, medical_risk, supply_risk))
         return max(0, min(100, collapse_risk))
-
-        if p.budget <= 0:
-            self.end_game("bankrupt")
-            return True
-        if total_dead >= total_pop * 0.50:
-            self.end_game("mass_death")
-            return True
-        if total_cases >= total_pop * 0.80 and p.supply_stability <= 35:
-            self.end_game("economic_collapse")
-            return True
-        if (p.public_trust <= 5 and p.public_fear >= 85
-                and total_cases >= total_pop * 0.70):
-            self.end_game("civil_collapse")
-            return True
-        if p.medical_capacity <= 8 and any(r.hospital_stress >= 0.92 for r in self.regions):
-            self.end_game("medical_collapse")
-            return True
-
-        # 승리: 미국 백신 개발 완료 시점까지 국가 기능을 유지하면 성공
-        if p.vaccine_progress >= 100:
-            if p.public_trust >= 25 and p.supply_stability >= 15:
-                self.end_game("win")
-            else:
-                self.end_game("timeout_fail")
-            return True
-
-        if self.turn >= self.max_turns:
-            if p.vaccine_progress >= 85 and total_dead < total_pop * 0.18:
-                self.end_game("partial_success")
-            else:
-                self.end_game("timeout_fail")
-            return True
-
-        return False
 
     def end_game(self, result):
         total_dead = sum(r.dead for r in self.regions)
@@ -2208,7 +2269,17 @@ class Game:
      ╚══╝╚══╝ ╚═╝╚═╝  ╚═══╝""", C.GREEN, C.BOLD))
             print(clr("\n  미국 백신 개발이 완료될 때까지 대한민국은 버텨냈습니다.", C.GREEN))
 
-        elif result == "bankrupt":
+        elif result not in ("partial_success", "tragic_win"):
+            print(clr(r"""
+   ██████╗  █████╗ ███╗   ███╗███████╗     ██████╗ ██╗   ██╗███████╗██████╗ 
+  ██╔════╝ ██╔══██╗████╗ ████║██╔════╝    ██╔═══██╗██║   ██║██╔════╝██╔══██╗
+  ██║  ███╗███████║██╔████╔██║█████╗      ██║   ██║██║   ██║█████╗  ██████╔╝
+  ██║   ██║██╔══██║██║╚██╔╝██║██╔══╝      ██║   ██║╚██╗ ██╔╝██╔══╝  ██╔══██╗
+  ╚██████╔╝██║  ██║██║ ╚═╝ ██║███████╗    ╚██████╔╝ ╚████╔╝ ███████╗██║  ██║
+   ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝     ╚═════╝   ╚═══╝  ╚══════╝╚═╝  ╚═╝
+""", C.RED, C.BOLD))
+
+        if result == "bankrupt":
             print(clr("  💸 패배: 국가 방역 예산 고갈 — 재정 붕괴로 대응 불능", C.RED, C.BOLD))
         elif result == "mass_death":
             print(clr("  💀 패배: 국민 절반 이상 사망 — 국가 기능 완전 마비", C.RED, C.BOLD))
@@ -2220,6 +2291,8 @@ class Game:
             print(clr("  🏥 패배: 의료체계 붕괴 — 중환자 방치, 사망 통제 불가", C.RED, C.BOLD))
         elif result == "partial_success":
             print(clr("  ⏳ 부분 성공: 백신 완성 직전까지 버텼지만 피해가 컸습니다", C.YELLOW, C.BOLD))
+        elif result == "tragic_win":
+            print(clr("  🩸 참혹한 승리: 백신은 도착했지만 이미 국민 대부분이 감염됐습니다", C.YELLOW, C.BOLD))
         elif result == "timeout_fail":
             print(clr("  ⏳ 사실상 실패: 유행 장기화, 누적 피해 심각", C.RED, C.BOLD))
         elif result == "collapse":
@@ -2273,23 +2346,7 @@ class Game:
 
             # 4. 플레이어 행동
             action = self.get_action(event_key=ev_key, event_name=ev_name)
-            
-            if action.startswith("event:"):
-                action_msg = self.apply_event_response(action, ev_key)
-                self.used_event_responses.add(action.split(":")[1])  # 👈 추가: 이벤트 선택지 저장
-            elif action.startswith("emergency:"):
-                action_msg = self.apply_emergency_policy(action)
-                self.used_emergency_actions.add(action.split(":")[1])  # 👈 추가: 비상 정책 저장
-            elif action.startswith("regional:"):
-                action_msg = self.apply_regional_response(action)
-                self.used_regional_regions.add(action.split(":")[1])  # 👈 추가: 지역 대응 저장
-            else:
-                action_msg = self.player.apply_action(action, self.regions, self.virus)
-                if action != "none":
-                    self.used_base_actions.add(action)  # 👈 추가: 기본 선택지 저장 ('none' 턴 넘기기 제외)
-                    
-            if action_msg:
-                print(action_msg)
+            action_msg = self.apply_player_action(action, ev_key)
             self.action_log.append((self.turn, action))
 
             # 5. 게임 로직
@@ -2314,6 +2371,13 @@ class Game:
             total_dead = sum(r.dead for r in self.regions)
             self.last_new_infected = max(0, total_cases - prev_cases)
             self.last_new_dead = max(0, total_dead - prev_dead)
+
+            clear()
+            UI.header(self.turn, self.max_turns, self.year, self.month)
+            if action_msg:
+                print(clr("\n── 조치 결과 ─────────────────────────────────────", C.BOLD, C.WHITE))
+                print(action_msg)
+            UI.map_panel(self.regions)
             UI.news_flash(self, mutation=mutation,
                           event_name=ev_name, event_desc=ev_desc,
                           new_infected=self.last_new_infected,
