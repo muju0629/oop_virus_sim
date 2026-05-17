@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import skoreaGeo from "../data/geo/skorea_provinces_geo_simple.json";
-import type { GameState, Region, RegionId, Transmission } from "../types/game";
+import type { GameEvent, GameState, Region, RegionId, Transmission } from "../types/game";
 
 type Coordinate = [number, number];
 type PolygonCoordinates = Coordinate[][];
@@ -44,6 +44,26 @@ const codeByRegion: Record<RegionId, string> = {
 };
 
 const regionByCode = Object.fromEntries(Object.entries(codeByRegion).map(([regionId, code]) => [code, regionId])) as Record<string, RegionId>;
+
+const shortNames: Record<RegionId, string> = {
+  SE: "서울",
+  BS: "부산",
+  DG: "대구",
+  IC: "인천",
+  GJ: "광주",
+  DJ: "대전",
+  US: "울산",
+  SJ: "세종",
+  GG: "경기",
+  GW: "강원",
+  CB: "충북",
+  CN: "충남",
+  JB: "전북",
+  JN: "전남",
+  GB: "경북",
+  GN: "경남",
+  JJ: "제주",
+};
 
 const labelAnchors: Record<string, { lon: number; lat: number; dx?: number; dy?: number }> = {
   "11": { lon: 126.978, lat: 37.566, dx: -26, dy: -18 },
@@ -130,6 +150,10 @@ const getArrowPath = (transmission: Transmission, index: number) => {
   return `M ${from.x} ${from.y} Q ${midX + (-dy / length) * curve} ${midY + (dx / length) * curve} ${to.x} ${to.y}`;
 };
 
+const breakingFallback = "뉴스 속보 · 인천공항 입국 동선과 서울 행사장 접촉망 역학조사 진행 중";
+const toBreakingLine = (event: GameEvent) =>
+  `뉴스 속보 · ${event.title.replace("뉴스 속보: ", "")} 발생 중 · ${event.description}`;
+
 interface MapViewProps {
   state: GameState;
   onSelect: (id: RegionId) => void;
@@ -139,6 +163,7 @@ export function MapView({ state, onSelect }: MapViewProps) {
   const regionById = useMemo(() => new Map(state.regions.map((region) => [region.id, region])), [state.regions]);
   const changed = new Set(state.changedRegionIds);
   const eventRegions = new Set(state.eventRegionIds);
+  const tickerText = state.log.filter((event) => event.title.startsWith("뉴스 속보")).slice(0, 4).map(toBreakingLine).join("     ") || breakingFallback;
 
   return (
     <section className="map-panel">
@@ -154,11 +179,20 @@ export function MapView({ state, onSelect }: MapViewProps) {
         </div>
       </div>
 
+      <div className="news-ticker">
+        <span>{tickerText}</span>
+      </div>
+
       <svg className="korea-map geo-map" viewBox={`0 0 ${mapWidth} ${mapHeight}`} role="img" aria-label="대한민국 시도별 감염 전파 지도">
         <defs>
-          <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-            <path d="M 0 0 L 10 5 L 0 10 z" className="transmission-arrow-head" />
+          <marker id="arrowHead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M 0 0 L 6 3 L 0 6 z" className="transmission-arrow-head" />
           </marker>
+          <clipPath id="landClip">
+            {projectedFeatures.map(({ feature, path }) => (
+              <path key={`${feature.properties.code}-clip`} d={path} />
+            ))}
+          </clipPath>
         </defs>
 
         {projectedFeatures.map(({ feature, path }) => {
@@ -179,9 +213,20 @@ export function MapView({ state, onSelect }: MapViewProps) {
           <path key={`${transmission.fromRegionId}-${transmission.toRegionId}-${index}`} className="transmission-arrow" d={getArrowPath(transmission, index)} markerEnd="url(#arrowHead)" />
         ))}
 
+        {state.changedRegionIds.slice(0, 8).map((regionId) => {
+          const point = getRegionPoint(regionId);
+          return <circle key={`${regionId}-control`} className="control-ring" cx={point.x} cy={point.y} r="23" />;
+        })}
+
         {state.eventRegionIds.map((regionId) => {
           const point = getRegionPoint(regionId);
-          return <circle key={regionId} className="event-ring" cx={point.x} cy={point.y} r="30" />;
+          return (
+            <g key={regionId} className="event-marker" onClick={() => onSelect(regionId)}>
+              <circle className="event-ring" cx={point.x} cy={point.y} r="30" />
+              <circle className="event-dot" cx={point.x} cy={point.y} r="15" />
+              <text className="event-bang" x={point.x} y={point.y + 7} textAnchor="middle">!</text>
+            </g>
+          );
         })}
 
         {state.regions.map((region) => {
@@ -189,7 +234,7 @@ export function MapView({ state, onSelect }: MapViewProps) {
           const point = project([anchor.lon, anchor.lat]);
           return (
             <text key={`${region.id}-label`} className={`map-label ${eventRegions.has(region.id) ? "event" : ""}`} x={point.x + (anchor.dx ?? 0)} y={point.y + (anchor.dy ?? 0)} onClick={() => onSelect(region.id)}>
-              {region.name}
+              {shortNames[region.id]}
             </text>
           );
         })}
