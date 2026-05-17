@@ -59,9 +59,9 @@ export const actions: ActionDef[] = [
   },
   {
     id: "none",
-    label: "조치 없음",
+    label: "기존 대응 유지",
     cost: 0,
-    intent: "예산을 보존합니다.",
-    downside: "민심과 공포가 악화됩니다.",
+    intent: "새 전국 정책 없이 기존 현장 체계를 유지하며 시간을 보냅니다.",
+    downside: "추가 억제력은 낮지만 백신 개발 시간을 확보합니다.",
   },
 ];

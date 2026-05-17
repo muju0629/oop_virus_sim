@@ -28,9 +28,11 @@ export type ActionId =
   | "screening"
   | "none";
 
+export type RegionalActionId = "regional_screening" | "regional_beds" | "regional_lockdown";
+
 export type DifficultyId = "easy" | "normal" | "hard";
 
-export type GamePhase = "setup" | "decision" | "resolving" | "ended";
+export type GamePhase = "setup" | "decision" | "resolving" | "eventChoice" | "ended";
 
 export interface Region {
   id: RegionId;
@@ -90,6 +92,16 @@ export interface Transmission {
   cases: number;
 }
 
+export interface TurnOutcome {
+  actionTitle: string;
+  preventedCases: number;
+  addedCases: number;
+  deaths: number;
+  trustDelta: number;
+  budgetDelta: number;
+  stageTitle: string;
+}
+
 export interface Difficulty {
   id: DifficultyId;
   label: string;
@@ -98,6 +110,23 @@ export interface Difficulty {
   infectivityMultiplier: number;
   eventRiskMultiplier: number;
   vaccineGainOffset: number;
+}
+
+export interface EmergencyOption {
+  id: string;
+  label: string;
+  cost: number;
+  description: string;
+  preview: string;
+}
+
+export interface EmergencyEvent {
+  id: string;
+  title: string;
+  description: string;
+  regionIds: RegionId[];
+  options: EmergencyOption[];
+  turn: number;
 }
 
 export interface GameState {
@@ -121,6 +150,8 @@ export interface GameState {
   eventRegionIds: RegionId[];
   transmissions: Transmission[];
   usedActionIds: ActionId[];
+  pendingEvent: EmergencyEvent | null;
+  lastOutcome: TurnOutcome | null;
   resolvingSummary?: string;
 }
 

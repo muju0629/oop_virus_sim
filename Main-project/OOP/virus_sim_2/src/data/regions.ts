@@ -34,8 +34,11 @@ export const regionSeeds: RegionSeed[] = [
 ];
 
 export function createRegions(): Region[] {
-  return regionSeeds.map((region, index) => {
-    const base = region.transitHub || region.border ? 1600 + index * 73 : 700 + index * 39;
+  return regionSeeds.map((region) => {
+    const initialInfected: Partial<Record<RegionId, number>> = {
+      IC: 3200,
+      SE: 5400,
+    };
     return {
       id: region.id,
       name: region.name,
@@ -44,7 +47,7 @@ export function createRegions(): Region[] {
       elderlyRatio: region.elderlyRatio,
       transitHub: region.transitHub,
       border: region.border,
-      infected: base,
+      infected: initialInfected[region.id] ?? 0,
       recovered: 0,
       dead: 0,
       hospitalStress: 0,
