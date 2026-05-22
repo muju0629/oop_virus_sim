@@ -1,7 +1,7 @@
 import { createEnding } from "../data/endings";
 import { storyPhases } from "../data/phases";
 import { createRegions } from "../data/regions";
-import type { ChoiceTag, DecisionRecord, GameEvent, Region, RegionId, StoryChoice, StoryMetrics, StoryState, Transmission } from "../types/game";
+import type { DecisionRecord, GameEvent, Region, RegionId, StoryChoice, StoryMetrics, StoryState, Transmission } from "../types/game";
 
 const clamp = (value: number, min = 0, max = 100) => Math.max(min, Math.min(max, value));
 
@@ -17,10 +17,10 @@ const initialMetrics: StoryMetrics = {
 
 const phaseCasePressure = [52000, 130000, 300000, 650000, 1100000, 1750000, 2400000];
 const endingCollapseRelief = {
-  trustCollapse: 6,
-  economicCollapse: 9,
-  medicalCollapse: 13,
-  scarredStability: 24,
+  trust: 6,
+  budget: 9,
+  medical: 13,
+  freedom: 24,
 } as const;
 
 function createLog(turn: number, title: string, description: string, severity: GameEvent["severity"] = "위험"): GameEvent {
@@ -69,18 +69,6 @@ function createTransmissions(regionIds: RegionId[]): Transmission[] {
     toRegionId,
     cases: 4200 + index * 1850,
   }));
-}
-
-function countTags(decisions: DecisionRecord[]) {
-  return decisions.reduce(
-    (counts, decision) => {
-      decision.tags.forEach((tag) => {
-        counts[tag] += 1;
-      });
-      return counts;
-    },
-    { trust: 0, economy: 0, medical: 0, control: 0, transparency: 0 } satisfies Record<ChoiceTag, number>,
-  );
 }
 
 function getActiveCases(regions: Region[]) {
@@ -187,7 +175,7 @@ export function chooseStoryOption(current: StoryState, choiceId: string): StoryS
       eventRegionIds: [],
       transmissions: createTransmissions(phase.regions),
       lastResult: `${choice.result} 백신 공급 항공편이 서울 권역에 도착하며 감염 지도는 소강 상태로 전환되고 있다.`,
-      ending: createEnding(choice.endingType, countTags(decisions), endingMetrics),
+      ending: createEnding(choice.endingType),
     };
   }
   return common;

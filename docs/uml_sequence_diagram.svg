@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <defs>
+    <style>
+      .bg{fill:#ffffff}.actor{fill:#f6f8fa;stroke:#344054;stroke-width:2;rx:10}.title{fill:#111827;font:700 22px Arial,sans-serif}.text{fill:#1f2937;font:16px Arial,sans-serif}.small{fill:#4b5563;font:14px Arial,sans-serif}.life{stroke:#9ca3af;stroke-width:2;stroke-dasharray:7 7}.call{stroke:#374151;stroke-width:2.5;fill:none}.return{stroke:#6b7280;stroke-width:2;stroke-dasharray:8 6;fill:none}.arrow{fill:#374151}.note{fill:#fff7ed;stroke:#c2410c;stroke-width:1.5;rx:8}.label{fill:#9a3412;font:15px Arial,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="900"/>
+  <text x="48" y="56" class="title">UML Sequence Diagram / 시퀀스 다이어그램 - Policy Selection Interaction / 정책 선택 상호작용</text>
+
+  <rect class="actor" x="70" y="100" width="170" height="58"/><text x="105" y="126" class="text">User</text><text x="108" y="148" class="small">사용자</text>
+  <rect class="actor" x="335" y="100" width="170" height="58"/><text x="390" y="126" class="text">App</text><text x="375" y="148" class="small">화면 제어</text>
+  <rect class="actor" x="600" y="100" width="190" height="58"/><text x="660" y="126" class="text">Engine</text><text x="650" y="148" class="small">시뮬레이션 엔진</text>
+  <rect class="actor" x="895" y="100" width="190" height="58"/><text x="942" y="126" class="text">MapView</text><text x="950" y="148" class="small">지도 화면</text>
+  <rect class="actor" x="1190" y="100" width="190" height="58"/><text x="1242" y="126" class="text">Panels</text><text x="1240" y="148" class="small">정보 패널</text>
+
+  <line class="life" x1="155" y1="158" x2="155" y2="820"/>
+  <line class="life" x1="420" y1="158" x2="420" y2="820"/>
+  <line class="life" x1="695" y1="158" x2="695" y2="820"/>
+  <line class="life" x1="990" y1="158" x2="990" y2="820"/>
+  <line class="life" x1="1285" y1="158" x2="1285" y2="820"/>
+
+  <path class="call" d="M155 220 L420 220"/><polygon class="arrow" points="420,220 404,211 404,229"/><text x="225" y="205" class="label">정책 선택</text>
+  <path class="call" d="M420 285 L695 285"/><polygon class="arrow" points="695,285 679,276 679,294"/><text x="485" y="270" class="label">advanceTurn(actionId)</text>
+
+  <rect class="note" x="585" y="325" width="280" height="120"/>
+  <text x="610" y="355" class="text">Engine 내부 계산</text>
+  <text x="610" y="383" class="small">1. 정책 효과 적용</text>
+  <text x="610" y="410" class="small">2. 지역별 감염/사망 계산</text>
+  <text x="610" y="437" class="small">3. 이벤트/백신/붕괴도 갱신</text>
+
+  <path class="return" d="M695 485 L420 485"/><polygon class="arrow" points="420,485 436,476 436,494"/><text x="500" y="470" class="label">new GameState</text>
+  <path class="call" d="M420 550 L990 550"/><polygon class="arrow" points="990,550 974,541 974,559"/><text x="590" y="535" class="label">changedRegionIds / transmissions</text>
+  <path class="call" d="M420 620 L1285 620"/><polygon class="arrow" points="1285,620 1269,611 1269,629"/><text x="650" y="605" class="label">metrics / outcome / event log</text>
+  <path class="return" d="M990 700 L155 700"/><polygon class="arrow" points="155,700 171,691 171,709"/><text x="440" y="685" class="label">지도 색상, 화살표, 이벤트 마커 표시</text>
+  <path class="return" d="M1285 760 L155 760"/><polygon class="arrow" points="155,760 171,751 171,769"/><text x="505" y="745" class="label">선택 결과와 국가 지표 표시</text>
+</svg>

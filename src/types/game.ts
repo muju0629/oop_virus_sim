@@ -165,7 +165,7 @@ export interface ActionDef {
 
 export type ChoiceTag = "trust" | "economy" | "medical" | "control" | "transparency";
 
-export type EndingType = "trustCollapse" | "economicCollapse" | "medicalCollapse" | "scarredStability";
+export type EndingType = "trust" | "medical" | "budget" | "freedom";
 
 export type StoryPhaseType = "regional" | "emergency" | "national" | "ending";
 
@@ -215,9 +215,9 @@ export interface StoryMetrics {
 export interface StoryEnding {
   type: EndingType;
   title: string;
-  grade: string;
-  summary: string;
-  responsibility: string;
+  subtitle: string;
+  evaluation: string;
+  message: string;
   finalLine: string;
 }
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import neighborsGeo from "../data/geo/neighbors_geo_simple.json";
 import skoreaGeo from "../data/geo/skorea_provinces_geo_simple.json";
-import type { GameEvent, Region, RegionId, Transmission } from "../types/game";
+import type { GameEvent, Region, RegionId, StoryEnding, StoryPhaseType, Transmission } from "../types/game";
 
 type Coordinate = [number, number];
 type Point = { x: number; y: number };
@@ -178,6 +178,18 @@ const getArrowPath = (transmission: Transmission, index: number) => {
   return `M ${from.x} ${from.y} Q ${midX + (-dy / length) * curve} ${midY + (dx / length) * curve} ${to.x} ${to.y}`;
 };
 
+const getSupplyPath = (toRegionId: RegionId, index: number) => {
+  const from = getRegionPoint("SE");
+  const to = getRegionPoint(toRegionId);
+  const midX = (from.x + to.x) / 2;
+  const midY = (from.y + to.y) / 2;
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.max(1, Math.hypot(dx, dy));
+  const curve = 18 + (index % 5) * 8;
+  return `M ${from.x} ${from.y} Q ${midX + (-dy / length) * curve} ${midY + (dx / length) * curve} ${to.x} ${to.y}`;
+};
+
 const getQuadraticPoint = (start: Point, control: Point, end: Point, ratio: number) => {
   const inverse = 1 - ratio;
   return {
@@ -204,14 +216,16 @@ interface MapViewProps {
     log: GameEvent[];
     selectedRegionId: RegionId;
     phase?: string;
+    ending?: StoryEnding | null;
     decisions?: unknown[];
   };
   phaseTicker: string;
+  phaseType: StoryPhaseType;
   vaccineProgress: number;
   onSelect: (id: RegionId) => void;
 }
 
-export function MapView({ state, phaseTicker, vaccineProgress, onSelect }: MapViewProps) {
+export function MapView({ state, phaseTicker, phaseType, vaccineProgress, onSelect }: MapViewProps) {
   const [hoveredRegionId, setHoveredRegionId] = useState<RegionId | null>(null);
   const regionById = useMemo(() => new Map(state.regions.map((region) => [region.id, region])), [state.regions]);
   const changed = new Set(state.changedRegionIds);
@@ -220,6 +234,9 @@ export function MapView({ state, phaseTicker, vaccineProgress, onSelect }: MapVi
   const hoveredRegion = hoveredRegionId ? regionById.get(hoveredRegionId) : null;
   const hoveredPoint = hoveredRegion ? getRegionPoint(hoveredRegion.id) : null;
   const showInitialDarkMap = state.phase === "decision" && (state.decisions?.length ?? 0) === 0;
+  const showFinalVaccineEffect = Boolean(state.ending);
+  const showEventMarkers = phaseType !== "ending" && !showFinalVaccineEffect;
+  const vaccineSupplyRegionIds = state.regions.map((region) => region.id).filter((id) => id !== "SE");
   const seoulPoint = getRegionPoint("SE");
   const vaccineStart = { x: 665, y: -185 };
   const vaccineControl = { x: 940, y: 125 };
@@ -238,7 +255,7 @@ export function MapView({ state, phaseTicker, vaccineProgress, onSelect }: MapVi
       <div className="panel-heading">
         <div>
           <p className="eyebrow">전국 감시망</p>
-          <h2>대한민국 감염 전파 지도</h2>
+          <h2>대한민국 예상 감염 전파 지도</h2>
         </div>
         <div className="legend spectrum-legend" aria-label="감염 밀도 색상 범례">
           <span>감염 밀도</span>
@@ -288,7 +305,7 @@ export function MapView({ state, phaseTicker, vaccineProgress, onSelect }: MapVi
             return (
               <path
                 key={feature.properties.code}
-                className={`map-region-shape ${showInitialDarkMap ? "level-0" : getIntensityClass(region)} ${state.selectedRegionId === region.id ? "selected" : ""} ${changed.has(region.id) ? "pulse" : ""}`}
+                className={`map-region-shape ${showInitialDarkMap || showFinalVaccineEffect ? "level-0" : getIntensityClass(region)} ${state.selectedRegionId === region.id ? "selected" : ""} ${changed.has(region.id) && !showFinalVaccineEffect ? "pulse" : ""}`}
                 d={path}
                 onClick={() => handleRegionClick(region.id)}
                 onMouseEnter={() => setHoveredRegionId(region.id)}
@@ -297,10 +314,11 @@ export function MapView({ state, phaseTicker, vaccineProgress, onSelect }: MapVi
             );
           })}
 
-          {state.transmissions.map((transmission, index) => (
+          {!showFinalVaccineEffect && state.transmissions.map((transmission, index) => (
             <path key={`${transmission.fromRegionId}-${transmission.toRegionId}-${index}`} className="transmission-arrow" d={getArrowPath(transmission, index)} markerEnd="url(#arrowHead)" />
           ))}
 
+          {!showFinalVaccineEffect && (
           <g className="vaccine-route">
             <path d={`M ${vaccineStart.x} ${vaccineStart.y} Q ${vaccineControl.x} ${vaccineControl.y} ${seoulPoint.x} ${seoulPoint.y}`} />
             <circle cx={seoulPoint.x} cy={seoulPoint.y} r="8" />
@@ -308,8 +326,23 @@ export function MapView({ state, phaseTicker, vaccineProgress, onSelect }: MapVi
               <path d="M 18 0 C 8 -5 -8 -5 -18 -2 L -18 2 C -8 5 8 5 18 0 Z M 0 -3 L -8 -16 L -3 -16 L 8 -3 Z M 0 3 L -8 16 L -3 16 L 8 3 Z M -12 -2 L -20 -8 L -18 -2 Z M -12 2 L -20 8 L -18 2 Z" />
             </g>
           </g>
+          )}
 
-          {state.eventRegionIds.map((regionId) => {
+          {showFinalVaccineEffect && (
+            <g className="vaccine-supply-network">
+              <circle className="vaccine-supply-hub" cx={seoulPoint.x} cy={seoulPoint.y} r="13" />
+              {vaccineSupplyRegionIds.map((regionId, index) => (
+                <path
+                  key={`vaccine-supply-${regionId}`}
+                  className="vaccine-supply-line"
+                  style={{ animationDelay: `${index * 80}ms` }}
+                  d={getSupplyPath(regionId, index)}
+                />
+              ))}
+            </g>
+          )}
+
+          {showEventMarkers && state.eventRegionIds.map((regionId) => {
             const point = getRegionPoint(regionId);
             const region = regionById.get(regionId);
             return (

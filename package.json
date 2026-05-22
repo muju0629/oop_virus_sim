@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "backend": "python3 api_server.py",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

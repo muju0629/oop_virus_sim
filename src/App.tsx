@@ -2,11 +2,28 @@ import { useEffect, useMemo, useState } from "react";
 import { EventLog } from "./components/EventLog";
 import { MapView } from "./components/MapView";
 import { storyPhases } from "./data/phases";
-import { advanceStoryPhase, chooseStoryOption, createInitialStoryState, startStory } from "./engine/storyEngine";
+import { createInitialStoryState } from "./engine/storyEngine";
 import type { ChoiceTag, RegionId, StoryChoice, StoryMetrics, StoryState } from "./types/game";
 import "./App.css";
 
 const format = new Intl.NumberFormat("ko-KR");
+const API_BASE = "http://127.0.0.1:8000";
+
+async function postStory(path: string, body: Record<string, string> = {}) {
+  try {
+    const response = await fetch(`${API_BASE}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) {
+      throw new Error(`Python story API failed: ${response.status}`);
+    }
+    return response.json() as Promise<StoryState>;
+  } catch {
+    throw new Error(`Python 백엔드에 연결할 수 없습니다. 먼저 'npm run backend'를 실행하세요. (${API_BASE})`);
+  }
+}
 
 const tagLabels: Record<ChoiceTag, string> = {
   trust: "신뢰",
@@ -40,7 +57,7 @@ function phaseTypeLabel(type: string) {
   return "지역";
 }
 
-function SetupScreen({ onStart }: { onStart: () => void }) {
+function SetupScreen({ error, loading, onStart }: { error: string | null; loading: boolean; onStart: () => void }) {
   return (
     <section className="setup-panel story-setup">
       <div className="setup-copy">
@@ -51,7 +68,8 @@ function SetupScreen({ onStart }: { onStart: () => void }) {
           질병관리청은 서울 접촉망을 추적하지만, 참석자와 통역 인력은 이미 수도권 교통망을 타고 흩어졌습니다.
           플레이어는 중앙사고수습본부 총괄자로서 공식 발표 이전의 비공개 상황실에 입장합니다.
         </p>
-        <button className="start-button" onClick={onStart}>입장</button>
+        {error ? <p className="api-error">{error}</p> : null}
+        <button className="start-button" disabled={loading} onClick={onStart}>{loading ? "연결 중" : "입장"}</button>
       </div>
     </section>
   );
@@ -136,7 +154,7 @@ function PhaseStatusBar({ state }: { state: StoryState }) {
   const label = `${phaseOrdinals[state.phaseIndex] ?? `${state.phaseIndex + 1}번째`} 페이즈`;
   const stateLabel = state.phase === "resolving" ? "변화 관찰 중" : phase.type === "ending" ? "최종 결정 대기" : "결정 대기";
   return (
-    <section className={`phase-status-bar ${state.phase}`}>
+    <section className={`phase-status-bar ${state.phase} ${phase.type}`}>
       <div className="phase-status-main">
         <span>{label}</span>
         <h2>{phase.title}</h2>
@@ -163,39 +181,35 @@ function StatusMetric({ label, value, delta, tone, suffix = "%" }: { label: stri
 
 function EndingReport({ state, onReset }: { state: StoryState; onReset: () => void }) {
   if (!state.ending) return null;
+  const ending = state.ending as typeof state.ending & { grade?: string; summary?: string };
+  const evaluation = ending.evaluation ?? ending.grade ?? "";
+  const message = ending.message ?? ending.summary ?? "";
   const totalCases = state.regions.reduce((sum, region) => sum + region.infected + region.recovered + region.dead, 0);
   const totalDeaths = state.regions.reduce((sum, region) => sum + region.dead, 0);
-  const worstRegion = [...state.regions].sort((a, b) => b.infected + b.dead - (a.infected + a.dead))[0];
+  const collapse = Math.round(state.metrics.collapse);
 
   return (
     <section className="ending-report story-ending-report">
       <div className="ending-head">
         <div>
-          <p className="eyebrow">National inquiry</p>
+          <p className="eyebrow">결론</p>
           <h2>{state.ending.title}</h2>
-          <strong>{state.ending.grade}</strong>
+          <span className="ending-subtitle">{state.ending.subtitle}</span>
+          <strong>{evaluation}</strong>
+          <p className="ending-final-line">{state.ending.finalLine}</p>
         </div>
         <button onClick={onReset}>처음부터</button>
       </div>
-      <div className="ending-stats">
-        <p><span>누적 감염</span><strong>{format.format(totalCases)}명</strong></p>
-        <p><span>사망</span><strong>{format.format(totalDeaths)}명</strong></p>
-        <p><span>백신 도착</span><strong>{Math.round(state.metrics.vaccine)}%</strong></p>
-        <p><span>국가 붕괴도</span><strong>{Math.round(state.metrics.collapse)}%</strong></p>
-        <p><span>최대 피해 지역</span><strong>{worstRegion.name}</strong></p>
+      <div className="ending-summary-row">
+        <p>
+          <span>최종 피해 집계</span>
+          <strong>누적 감염 {format.format(totalCases)}명 · 사망 {format.format(totalDeaths)}명 · 국가 붕괴도 {collapse}%</strong>
+        </p>
       </div>
       <div className="ending-body">
-        <article>
-          <h3>종합 판단</h3>
-          <p>{state.ending.summary}</p>
-        </article>
-        <article>
-          <h3>책임</h3>
-          <p>{state.ending.responsibility}</p>
-        </article>
-        <article>
-          <h3>남은 질문</h3>
-          <p>{state.ending.finalLine}</p>
+        <article className="ending-message">
+          <h3>최종 기록</h3>
+          <p>{message}</p>
         </article>
       </div>
     </section>
@@ -204,27 +218,75 @@ function EndingReport({ state, onReset }: { state: StoryState; onReset: () => vo
 
 export default function App() {
   const [state, setState] = useState(() => createInitialStoryState());
+  const [apiError, setApiError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
   const currentPhase = storyPhases[state.phaseIndex];
 
   useEffect(() => {
     if (state.phase !== "resolving") return;
+    let cancelled = false;
     const timeout = window.setTimeout(() => {
-      setState((current) => advanceStoryPhase(current));
+      postStory("/api/story/advance")
+        .then((nextState) => {
+          setApiError(null);
+          if (!cancelled) setState(nextState);
+        })
+        .catch((error) => {
+          setApiError(error instanceof Error ? error.message : "Python 백엔드 연결에 실패했습니다.");
+          console.error(error);
+        });
     }, 7200);
-    return () => window.clearTimeout(timeout);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
   }, [state.phase, state.phaseIndex]);
 
   const totalActive = useMemo(() => state.regions.reduce((sum, region) => sum + region.infected, 0), [state.regions]);
 
   const handleSelectRegion = (id: RegionId) => {
     setState((current) => ({ ...current, selectedRegionId: id }));
+    postStory("/api/story/select-region", { regionId: id })
+      .then((nextState) => {
+        setApiError(null);
+        setState(nextState);
+      })
+      .catch((error) => {
+        setApiError(error instanceof Error ? error.message : "Python 백엔드 연결에 실패했습니다.");
+        console.error(error);
+      });
   };
 
   const handleChoice = (choiceId: string) => {
-    setState((current) => chooseStoryOption(current, choiceId));
+    postStory("/api/story/choose", { choiceId })
+      .then((nextState) => {
+        setApiError(null);
+        setState(nextState);
+      })
+      .catch((error) => {
+        setApiError(error instanceof Error ? error.message : "Python 백엔드 연결에 실패했습니다.");
+        console.error(error);
+      });
   };
 
-  const reset = () => setState(createInitialStoryState());
+  const reset = () => {
+    setApiError(null);
+    setState(createInitialStoryState());
+  };
+
+  const start = () => {
+    setLoading(true);
+    setApiError(null);
+    postStory("/api/story/start")
+      .then(setState)
+      .catch((error) => {
+        setApiError(error instanceof Error ? error.message : "Python 백엔드 연결에 실패했습니다.");
+        console.error(error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
   return (
     <main className={`app-shell story-shell ${state.phase === "resolving" ? "is-resolving" : ""}`}>
@@ -236,7 +298,7 @@ export default function App() {
       </header>
 
       {state.phase === "setup" ? (
-        <SetupScreen onStart={() => setState(startStory())} />
+        <SetupScreen error={apiError} loading={loading} onStart={start} />
       ) : state.phase === "ended" ? (
         <EndingReport state={state} onReset={reset} />
       ) : (
@@ -253,7 +315,7 @@ export default function App() {
           </section>
 
           <div className="main-grid story-grid">
-            <MapView state={state} phaseTicker={currentPhase.ticker} vaccineProgress={state.metrics.vaccine} onSelect={handleSelectRegion} />
+            <MapView state={state} phaseTicker={currentPhase.ticker} phaseType={currentPhase.type} vaccineProgress={state.metrics.vaccine} onSelect={handleSelectRegion} />
             <aside className="side-column story-side">
               <PhaseBriefing state={state} />
               <ChoicePanel state={state} onChoose={handleChoice} />
