@@ -330,7 +330,6 @@ export function MapView({ state, phaseTicker, phaseType, vaccineProgress, onSele
 
           {showFinalVaccineEffect && (
             <g className="vaccine-supply-network">
-              <circle className="vaccine-supply-hub" cx={seoulPoint.x} cy={seoulPoint.y} r="13" />
               {vaccineSupplyRegionIds.map((regionId, index) => (
                 <path
                   key={`vaccine-supply-${regionId}`}

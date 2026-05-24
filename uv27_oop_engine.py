@@ -89,7 +89,6 @@ class Region(Serializable):
 
     @property
     def active_cases(self) -> int:
-        """현재 활성 감염자 수 (infected의 의미론적 별칭)."""
         return self.infected
 
     @property
@@ -97,12 +96,6 @@ class Region(Serializable):
         return self.infected + self.recovered + self.dead
 
     def apply_outbreak(self, new_cases: int, medical_relief: float = 1.0) -> None:
-        """신규 감염자를 반영하고 병원 부담(hospital_stress)을 갱신한다.
-
-        Args:
-            new_cases:      이번 페이즈에서 추가되는 신규 감염자 수.
-            medical_relief: 의료 선택지를 선택했을 때 사망률을 낮추는 계수 (< 1.0).
-        """
         deaths = round(new_cases * 0.006 * medical_relief)
         self.infected = min(
             self.population - self.dead,

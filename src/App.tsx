@@ -62,11 +62,11 @@ function SetupScreen({ error, loading, onStart }: { error: string | null; loadin
     <section className="setup-panel story-setup">
       <div className="setup-copy">
         <p className="eyebrow">Crisis briefing</p>
-        <h2>한국외대 외교관 초청 행사 집단 감염</h2>
+        <h2>중앙질병관리본부 상황실 입장전...</h2>
         <p className="setup-story">
-          인천공항을 통해 입국한 외교단 일부가 한국외대 외교관 초청 행사 및 강연에 참석한 뒤 고열과 폐렴 증상을 보입니다.
-          질병관리청은 서울 접촉망을 추적하지만, 참석자와 통역 인력은 이미 수도권 교통망을 타고 흩어졌습니다.
-          플레이어는 중앙사고수습본부 총괄자로서 공식 발표 이전의 비공개 상황실에 입장합니다.
+          인천공항을 통해 입국한 외교단 일부가 한국외대 외교관 초청 행사 및 강연에 참석한 뒤 학생들이 원인미상의 고열과 폐렴 증상을 보입니다.
+          감염병 전문가들은 신종 바이러스 가능성을 제기하고, 정부는 긴급히 대응상황실을 가동하기로 결정합니다.
+          플레이어는 대한민국 대통령으로써 지금부터 대응상황실에 입장합니다.
         </p>
         {error ? <p className="api-error">{error}</p> : null}
         <button className="start-button" disabled={loading} onClick={onStart}>{loading ? "연결 중" : "입장"}</button>
@@ -137,7 +137,7 @@ function ChoicePanel({ state, onChoose }: { state: StoryState; onChoose: (id: st
           <p className="eyebrow">
             {state.phase === "resolving" ? "결과 관찰" : phase.type === "ending" ? "최종 분기" : phase.type === "emergency" ? "긴급 결정" : "지역 결정"}
           </p>
-          <h2>선택지</h2>
+          <h2 style={{ color: "#9c1d1d" }}>어떤 대응을 선택하시겠습니까?</h2>
         </div>
       </div>
       <div className={`choice-grid count-${phase.choices.length}`}>
@@ -165,15 +165,18 @@ function PhaseStatusBar({ state }: { state: StoryState }) {
   );
 }
 
-function StatusMetric({ label, value, delta, tone, suffix = "%" }: { label: string; value: string; delta?: number; tone: string; suffix?: string }) {
+function StatusMetric({ label, value, delta, tone, suffix = "%", invertDeltaColor = false }: { label: string; value: string; delta?: number; tone: string; suffix?: string; invertDeltaColor?: boolean }) {
   const safeDelta = delta ?? 0;
   const hasDelta = safeDelta !== 0;
+  const deltaClass = safeDelta > 0
+    ? invertDeltaColor ? "down" : "up"
+    : invertDeltaColor ? "up" : "down";
   return (
     <article className={`status-metric ${tone}`}>
       <span>{label}</span>
       <div>
         <strong>{value}</strong>
-        <small className={hasDelta ? (safeDelta > 0 ? "up" : "down") : ""}>{formatDelta(safeDelta, suffix)}</small>
+        <small className={hasDelta ? deltaClass : ""}>{formatDelta(safeDelta, suffix)}</small>
       </div>
     </article>
   );
@@ -208,8 +211,20 @@ function EndingReport({ state, onReset }: { state: StoryState; onReset: () => vo
       </div>
       <div className="ending-body">
         <article className="ending-message">
-          <h3>최종 기록</h3>
+          <h3>최종 보고</h3>
           <p>{message}</p>
+        </article>
+        <article className="ending-decision-history">
+          <h3>선택 기록</h3>
+          <div className="ending-decision-list">
+            {state.decisions.map((decision, index) => (
+              <div key={`${decision.phaseId}-${decision.choiceId}`} className={`ending-decision-item ${decision.phaseTitle.includes("긴급 이벤트") ? "emergency" : ""}`}>
+                <span>{index + 1}. {decision.phaseTitle}</span>
+                <strong>{decision.label}</strong>
+                <p>{decision.result}</p>
+              </div>
+            ))}
+          </div>
         </article>
       </div>
     </section>
@@ -307,10 +322,10 @@ export default function App() {
           <EventLog state={state} decisions={state.decisions} />
 
           <section className="status-strip story-dashboard">
-            <StatusMetric label="감염 추정" value={`${format.format(totalActive)}명`} delta={state.lastActiveCasesDelta} tone="infected" suffix="명" />
+            <StatusMetric label="감염 추정" value={`${format.format(totalActive)}명`} delta={state.lastActiveCasesDelta} tone="infected" suffix="명" invertDeltaColor />
             {metricCards.map((metric) => {
               const value = Math.round(state.metrics[metric.key]);
-              return <StatusMetric key={metric.key} label={metric.label} value={`${value}%`} delta={state.lastMetricDeltas[metric.key]} tone={metric.tone} />;
+              return <StatusMetric key={metric.key} label={metric.label} value={`${value}%`} delta={state.lastMetricDeltas[metric.key]} tone={metric.tone} invertDeltaColor={metric.key === "collapse"} />;
             })}
           </section>
 

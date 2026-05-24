@@ -70,3 +70,15 @@ React 화면은 플레이어 선택을 Python API로 보내고, Python `StoryEng
 ```bash
 npm run build
 ```
+
+## 테스트
+
+Python 엔진의 지역 상태 변화, 지표 계산, 페이즈 상속/다형성, 선택 처리 흐름은 `unittest`로 검증합니다.
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## 문서
+
+발표용 UML 다이어그램 JPG 파일은 `docs/` 폴더에 있습니다.
